@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Stage 2 — Ciphered Catalog</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000000;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #121212;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #61dafb;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .ciphertext {
+            display: inline-block;
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #1c1c1c;
+            color: #61dafb;
+            padding: 20px 40px;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 30px;
+            word-break: break-all;
+        }
+
+        .aside {
+            font-style: italic;
+            color: #777777;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            padding: 12px;
+            width: 70%;
+            border-radius: 6px;
+            border: none;
+            background-color: #1c1c1c;
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            background-color: #61dafb;
+            border: none;
+            border-radius: 6px;
+            color: #000000;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #21a1f1;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #555555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Stage 2 — Ciphered Catalog</h1>
+        <p>A cryptic catalog entry lies before you. The librarian has left a hidden message that requires careful deciphering using classical methods.</p>
+
+        <div class="ciphertext">fzpdglemcuyx</div>
+
+        <div class="aside">“Remember, the key from the previous stage unlocks the meaning here...”</div>
+
+        <input type="text" id="userGuess" placeholder="Enter the decoded phrase here..." />
+        <br />
+        <button onclick="checkAnswer()">Submit</button>
+
+        <div class="feedback" id="feedback"></div>
+
+        <footer></footer>
+    </div>
+
+    <script>
+        const correctAnswer = 'findthevault';
+
+        function checkAnswer() {
+            const guess = document.getElementById('userGuess').value.trim().toLowerCase();
+            const feedbackEl = document.getElementById('feedback');
+
+            if (guess === correctAnswer) {
+                feedbackEl.style.color = '#4caf50';
+                feedbackEl.textContent = '✅ Correct! Proceed to /vault/findthevault';
+            } else {
+                feedbackEl.style.color = '#f44336';
+                feedbackEl.textContent = '❌ Incorrect. Keep trying.';
+            }
+        }
+    </script>
+</body>
+
+</html>
